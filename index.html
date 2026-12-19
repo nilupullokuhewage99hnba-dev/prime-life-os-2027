@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070914" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="PRIME LIFE OS" />
   <title>PRIME LIFE OS • 2027 FINAL</title>
+  <link id="appleIcon" rel="apple-touch-icon" href="https://i.ibb.co/6JH0SLR6/file-000000006bfc8211a61a065d186c2209.png" />
+  <link id="favIcon" rel="icon" href="https://i.ibb.co/6JH0SLR6/file-000000006bfc8211a61a065d186c2209.png" />
+  <link id="manifestLink" rel="manifest" href="" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
@@ -34,7 +40,7 @@
     .orb.c { width: 520px; height: 520px; bottom: -180px; left: 22%; background: radial-gradient(circle, #f59e0b, transparent 70%); animation-delay: -9s; opacity: .32; }
     @keyframes drift { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(28px,-24px) scale(1.07); } }
 
-    .app { max-width: 1160px; margin: 0 auto; display: grid; gap: 16px; }
+    .app { max-width: 1180px; margin: 0 auto; display: grid; gap: 16px; }
     .glass {
       position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--line);
       border-radius: 26px; backdrop-filter: blur(22px); padding: 20px;
@@ -45,6 +51,13 @@
     .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .app-logo {
+      width: 50px; height: 50px; border-radius: 16px; object-fit: cover;
+      border: 1.5px solid rgba(253, 224, 71, 0.65); box-shadow: 0 8px 24px rgba(34,211,238,.25);
+      background: rgba(255,255,255,.05);
+    }
 
     .title-grad {
       font-size: 22px; font-weight: 800; letter-spacing: -.4px;
@@ -61,6 +74,7 @@
     .badge.gold { background: rgba(245,158,11,.16); border-color: rgba(251,191,36,.42); color: #fde68a; }
     .badge.violet { background: rgba(168,85,247,.16); border-color: rgba(192,132,252,.42); color: #e9d5ff; }
     .badge.em { background: rgba(16,185,129,.16); border-color: rgba(52,211,153,.42); color: #a7f3d0; }
+    .badge.rose { background: rgba(251,113,133,.16); border-color: rgba(251,113,133,.45); color: #fecdd3; }
 
     .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--em); box-shadow: 0 0 12px var(--em); }
     .banner { padding: 15px 18px; border-radius: 20px; font-size: 13.5px; font-weight: 700; border: 1px solid rgba(52,211,153,.45); background: linear-gradient(90deg, rgba(16,185,129,.2), rgba(56,189,248,.16), rgba(168,85,247,.16)); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -70,6 +84,7 @@
     .btn:active { transform: scale(.95); }
     .btn.gold { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #271502; }
     .btn.violet { background: linear-gradient(135deg, #d8b4fe, var(--violet)); color: #19072b; }
+    .btn.danger { background: rgba(251,113,133,.16); color: #fecdd3; border: 1px solid rgba(251,113,133,.4); }
     .btn.ghost { background: rgba(255,255,255,.06); color: var(--txt); border: 1px solid var(--line); }
     .btn.sm { padding: 7px 11px; font-size: 11.5px; border-radius: 11px; }
 
@@ -83,8 +98,15 @@
     .page { display: none; }
     .page.active { display: grid; gap: 16px; }
     .list-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 15px; border-radius: 18px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.07); margin-top: 10px; }
-    .blur { filter: blur(9px); user-select: none; }
+    .kpi-grid-head, .kpi-row {
+      display: grid; grid-template-columns: 1.45fr .95fr .95fr 1fr; gap: 8px; align-items: center;
+    }
+    .kpi-grid-head { padding: 8px 14px; font-size: 11px; font-weight: 800; color: var(--mut); text-transform: uppercase; letter-spacing: .5px; }
+    .kpi-row { padding: 11px 14px; border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.07); margin-top: 8px; }
+    .kpi-row input { margin-top: 0; padding: 8px 10px; font-size: 12.5px; }
+    .gap-pill { text-align: right; font-weight: 800; font-size: 12px; }
 
+    .blur { filter: blur(9px); user-select: none; }
     .visual-box { display: grid; place-items: center; padding: 14px; border-radius: 22px; background: radial-gradient(circle at 50% 35%, rgba(56,189,248,.14), rgba(5,8,18,.78)); border: 1px solid var(--line); }
     .coin-pop { animation: coinDrop .4s ease; }
     @keyframes coinDrop { from { transform: translateY(-16px) scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -103,6 +125,12 @@
     .toast.show { opacity: 1; transform: none; }
     .pulse-ring { animation: radar 2.2s ease-out infinite; transform-origin: center; }
     @keyframes radar { 0% { r: 5; opacity: .9; } 100% { r: 18; opacity: 0; } }
+
+    @media (max-width: 680px) {
+      .kpi-grid-head { display: none; }
+      .kpi-row { grid-template-columns: 1fr 1fr; }
+      .gap-pill { text-align: left; }
+    }
   </style>
 </head>
 <body>
@@ -110,20 +138,23 @@
 
 <div class="app">
   <div class="glass row">
-    <div>
-      <div class="row" style="justify-content:flex-start;gap:10px">
-        <div class="title-grad">PRIME LIFE OS • 2027 FINAL</div>
-        <span class="badge gold">100K COIN VAULT</span>
-        <span class="badge violet">INSTANT SYNC</span>
-      </div>
-      <div class="row" style="justify-content:flex-start;gap:8px;margin-top:5px">
-        <span class="dot" id="connDot"></span>
-        <span class="mut" id="connTxt">Instant Mode Ready (Auto-Syncing...)</span>
+    <div class="brand">
+      <img id="headerLogo" src="https://i.ibb.co/6JH0SLR6/file-000000006bfc8211a61a065d186c2209.png" class="app-logo" alt="PRIME LIFE OS Logo" />
+      <div>
+        <div class="row" style="justify-content:flex-start;gap:10px">
+          <div class="title-grad">PRIME LIFE OS • 2027 FINAL</div>
+          <span class="badge gold">100K COIN VAULT</span>
+        </div>
+        <div class="row" style="justify-content:flex-start;gap:8px;margin-top:5px">
+          <span class="dot" id="connDot"></span>
+          <span class="mut" id="connTxt">Clean Local Mode Ready</span>
+        </div>
       </div>
     </div>
     <div class="row" style="gap:8px">
       <button class="btn ghost" onclick="toggleVaultLock()">🔒 Privacy Blur</button>
       <button class="btn" onclick="syncFromSheet(true)">↻ Sync Sheet</button>
+      <button class="btn danger" onclick="resetAllTestData()">🗑️ Reset All</button>
     </div>
   </div>
 
@@ -202,13 +233,13 @@
 
     <div class="grid-2">
       <div class="glass">
-        <div class="row"><div class="sec-title">💧 Human Body Water Fill</div><span class="badge mono" id="waterBadge">2.5 L</span></div>
+        <div class="row"><div class="sec-title">💧 Human Body Water Fill</div><span class="badge mono" id="waterBadge">0.0 L</span></div>
         <div class="visual-box" style="margin-top:10px">
           <svg viewBox="0 0 180 210" style="width:160px;height:auto">
             <defs><clipPath id="bodyClip"><circle cx="90" cy="30" r="18"/><path d="M52,66 Q90,52 128,66 L136,118 L116,118 L116,196 L96,196 L94,132 L86,132 L84,196 L64,196 L64,118 L44,118 Z"/></clipPath></defs>
             <g clip-path="url(#bodyClip)">
               <rect x="0" y="0" width="180" height="210" fill="rgba(148,163,184,.12)"/>
-              <g class="wave-shift"><rect id="waterRect" x="-15" y="105" width="210" height="120" fill="#38bdf8" opacity=".85"/></g>
+              <g class="wave-shift"><rect id="waterRect" x="-15" y="200" width="210" height="120" fill="#38bdf8" opacity=".85"/></g>
             </g>
             <circle cx="90" cy="30" r="18" fill="none" stroke="#38bdf8" stroke-width="2"/>
             <path d="M52,66 Q90,52 128,66 L136,118 L116,118 L116,196 L96,196 L94,132 L86,132 L84,196 L64,196 L64,118 L44,118 Z" fill="none" stroke="#38bdf8" stroke-width="2"/>
@@ -244,7 +275,7 @@
       </div>
       <div class="grid-3" style="margin-top:10px">
         <div><label class="mut">Drinks Today (0/1)</label><input id="drinksToday" type="number" min="0" max="1" value="0"></div>
-        <div><label class="mut">Pages Read</label><input id="pages" type="number" value="10"></div>
+        <div><label class="mut">Pages Read</label><input id="pages" type="number" value="0"></div>
         <div><label class="mut">Tomorrow Top 1</label><input id="t1" placeholder="Sales / MDRT"></div>
         <div><label class="mut">Tomorrow Top 2</label><input id="t2" placeholder="Team KPI"></div>
         <div><label class="mut">Tomorrow Top 3</label><input id="t3" placeholder="Habit reset"></div>
@@ -254,16 +285,52 @@
   </div>
 
   <div class="page" id="p-kpi">
+    <div class="glass">
+      <div class="row">
+        <div>
+          <div class="sec-title">Monthly Target vs Achievement Matrix</div>
+          <div class="mut">අවුරුද්දේ මුලදීම මාස 12ටම Targets set කරලා, ඒ ඒ මාසේ Achievements & Gaps track කරන්න</div>
+        </div>
+        <div class="row" style="gap:8px;min-width:260px">
+          <select id="kpiMonth" onchange="renderKpiMatrix()" style="margin:0;width:155px"></select>
+          <button class="btn" onclick="saveKpis()">Save Month KPIs</button>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:14px">
+        <div class="list-row" style="margin:0">
+          <span class="mut">Month Targets Total</span>
+          <span class="badge gold mono" id="monthTargetSum">0</span>
+        </div>
+        <div class="list-row" style="margin:0">
+          <span class="mut">Month Achieved Total</span>
+          <span class="badge em mono" id="monthActualSum">0</span>
+        </div>
+        <div class="list-row" style="margin:0">
+          <span class="mut">Overall Remaining Gap</span>
+          <span class="badge violet mono" id="monthGapSum">0</span>
+        </div>
+      </div>
+    </div>
+
     <div class="grid-2">
       <div class="glass">
         <div class="sec-title">Quick NBP Entry (MDRT)</div>
+        <div class="mut">TrueWin වලින් client/policy details update වෙන නිසා NBP විතරක් දාන්න</div>
         <input id="quickNbp" type="number" placeholder="NBP Amount (LKR)">
         <input id="quickNbpNote" placeholder="Optional note (TrueWin)">
         <button class="btn gold" style="margin-top:12px;width:100%" onclick="addNbp()">+ Add NBP</button>
         <div id="salesList" style="margin-top:12px"></div>
       </div>
+
       <div class="glass">
-        <div class="row"><div class="sec-title">HNB Team Manager KPIs (8)</div><button class="btn" onclick="saveKpis()">Save All 8</button></div>
+        <div class="sec-title">HNB Team Manager KPIs (Target • Actual • Gap)</div>
+        <div class="kpi-grid-head">
+          <div>KPI</div>
+          <div>Target</div>
+          <div>Achievement</div>
+          <div style="text-align:right">Gap</div>
+        </div>
         <div id="kpiEditor"></div>
       </div>
     </div>
@@ -330,6 +397,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
+  const ICON_URL = "https://i.ibb.co/6JH0SLR6/file-000000006bfc8211a61a065d186c2209.png";
   const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbycStNyqu7LCEhE6Kqo1tEYYvnjsiS7TsUenzi6q2_CiZif95OyLuNTHIbzn8J3Du4Q_w/exec";
   const STORAGE_KEY = "PRIME_LIFE_OS_2027_STATE";
   const SL_DISTRICTS = {
@@ -341,27 +409,74 @@
     "Matara (Deniyaya)":[134,392],"Hambantota":[176,374]
   };
   const KPI_NAMES = ["NOP","NBP","FP","MCFP","Recruitment","P_Category","Active_Team_Members","GWP"];
+  const MONTHS_2027 = Array.from({ length: 12 }, (_, i) => `2027-${String(i + 1).padStart(2, "0")}`);
 
-  let vaultLocked = false, waterL = 2.5;
-  let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
-    mdrtTarget: 10346100, totalNbp: 0, sales: [],
-    kpis: KPI_NAMES.map(n => ({ name: n, target: 0, actual: 0 })),
-    vaults: [
-      { id:"V1", name:"BOC Loan", type:"Fixed", amount:12000, monthlySave:12000, savedSoFar:0, status:"Active" },
-      { id:"V8", name:"Emergency Lockbox", type:"Emergency", amount:10000, monthlySave:10000, savedSoFar:0, status:"Active" },
-      { id:"V9", name:"Travel Fund Vault", type:"Travel", amount:10000, monthlySave:10000, savedSoFar:0, status:"Active" }
-    ],
-    emergency100k: 0, drinksMonth: 0, drinksCap: 4, lastScore: 80, lastWater: 2.5, books: [], trips: []
-  };
+  (function setupIcon(){
+    headerLogo.src = ICON_URL;
+    appleIcon.href = ICON_URL;
+    favIcon.href = ICON_URL;
+    const manifest = {
+      name: "PRIME LIFE OS 2027",
+      short_name: "PRIME OS",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#060812",
+      theme_color: "#070914",
+      icons: [
+        { src: ICON_URL, sizes: "192x192", type: "image/png" },
+        { src: ICON_URL, sizes: "512x512", type: "image/png" }
+      ]
+    };
+    manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/json" }));
+  })();
+
+  function emptyMonthKpis() {
+    return KPI_NAMES.map(name => ({ name, target: 0, actual: 0 }));
+  }
+
+  function cleanState() {
+    const kpiByMonth = {};
+    MONTHS_2027.forEach(m => { kpiByMonth[m] = emptyMonthKpis(); });
+    return {
+      mdrtTarget: 10346100, totalNbp: 0, sales: [],
+      kpiByMonth,
+      vaults: [
+        { id:"V1", name:"BOC Loan", type:"Fixed", amount:12000, monthlySave:12000, savedSoFar:0, status:"Active" },
+        { id:"V8", name:"Emergency Lockbox", type:"Emergency", amount:10000, monthlySave:10000, savedSoFar:0, status:"Active" },
+        { id:"V9", name:"Travel Fund Vault", type:"Travel", amount:10000, monthlySave:10000, savedSoFar:0, status:"Active" }
+      ],
+      emergency100k: 0, drinksMonth: 0, drinksCap: 4, lastScore: 0, lastWater: 0, books: [], trips: []
+    };
+  }
+
+  let vaultLocked = false, waterL = 0;
+  let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || cleanState();
+  if (!state.kpiByMonth) {
+    state.kpiByMonth = {};
+    MONTHS_2027.forEach(m => { state.kpiByMonth[m] = emptyMonthKpis(); });
+    if (Array.isArray(state.kpis)) state.kpiByMonth["2027-01"] = state.kpis;
+  }
 
   const distSel = document.getElementById("tripDistrict");
   Object.keys(SL_DISTRICTS).forEach(d => { const o = document.createElement("option"); o.value=o.textContent=d; if(d==="Matara (Deniyaya)") o.selected=true; distSel.appendChild(o); });
+
+  const kpiMonthSel = document.getElementById("kpiMonth");
+  MONTHS_2027.forEach(m => { const o = document.createElement("option"); o.value=o.textContent=m; kpiMonthSel.appendChild(o); });
 
   function saveLocal(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   function toast(m){ const el=document.getElementById("toast"); el.textContent=m; el.classList.add("show"); clearTimeout(window._t); window._t=setTimeout(()=>el.classList.remove("show"),2200); }
   function openTab(id,el){ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active")); document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active")); document.getElementById("p-"+id).classList.add("active"); el.classList.add("active"); }
   function toggleChip(el){ el.classList.toggle("on"); }
   function toggleVaultLock(){ vaultLocked=!vaultLocked; document.querySelectorAll(".vault-sec").forEach(e=>e.classList.toggle("blur",vaultLocked)); toast(vaultLocked?"Vaults blurred":"Vaults unlocked"); }
+
+  function resetAllTestData() {
+    if (!confirm("Test data okkoma clear karala clean 2027 start ekakata reset karannada?")) return;
+    localStorage.removeItem(STORAGE_KEY);
+    state = cleanState();
+    waterL = 0;
+    render();
+    toast("All test data cleared!");
+  }
 
   function renderVisuals() {
     const eAmt = Number(state.emergency100k || 0);
@@ -389,8 +504,54 @@
     brainRect.setAttribute("y", 170 - (bPct / 100) * 145);
   }
 
+  function renderKpiMatrix() {
+    const m = kpiMonthSel.value || "2027-01";
+    const rows = state.kpiByMonth[m] || emptyMonthKpis();
+    let tSum = 0, aSum = 0, gSum = 0;
+
+    kpiEditor.innerHTML = rows.map(k => {
+      const target = Number(k.target || 0);
+      const actual = Number(k.actual || 0);
+      const gap = target - actual;
+      tSum += target;
+      aSum += actual;
+      gSum += Math.max(0, gap);
+
+      const gapLabel = gap > 0
+        ? `<span class="badge rose mono">-${gap.toLocaleString()}</span>`
+        : gap < 0
+          ? `<span class="badge em mono">+${Math.abs(gap).toLocaleString()}</span>`
+          : `<span class="badge mono">0</span>`;
+
+      return `
+        <div class="kpi-row" data-kpi="${k.name}">
+          <div><b>${k.name.replace(/_/g, " ")}</b></div>
+          <input type="number" class="k-target mono" value="${target}" oninput="liveKpiGap(this)">
+          <input type="number" class="k-actual mono" value="${actual}" oninput="liveKpiGap(this)">
+          <div class="gap-pill">${gapLabel}</div>
+        </div>
+      `;
+    }).join("");
+
+    monthTargetSum.textContent = tSum.toLocaleString();
+    monthActualSum.textContent = aSum.toLocaleString();
+    monthGapSum.textContent = gSum.toLocaleString();
+  }
+
+  function liveKpiGap(inp) {
+    const row = inp.closest(".kpi-row");
+    const target = Number(row.querySelector(".k-target").value || 0);
+    const actual = Number(row.querySelector(".k-actual").value || 0);
+    const gap = target - actual;
+    row.querySelector(".gap-pill").innerHTML = gap > 0
+      ? `<span class="badge rose mono">-${gap.toLocaleString()}</span>`
+      : gap < 0
+        ? `<span class="badge em mono">+${Math.abs(gap).toLocaleString()}</span>`
+        : `<span class="badge mono">0</span>`;
+  }
+
   function render() {
-    waterL = Number(state.lastWater ?? waterL ?? 2.5);
+    waterL = Number(state.lastWater ?? waterL ?? 0);
     renderVisuals();
 
     const target = Number(state.mdrtTarget || 10346100), nbp = Number(state.totalNbp || 0);
@@ -411,7 +572,7 @@
       : `⚠️ Drinks Alert (${dMonth}/${dCap}): Bonus limit පැනලා.`;
 
     salesList.innerHTML = (state.sales || []).slice(0, 6).map(s => `<div class="list-row"><div><b>${s.notes || "TrueWin NBP"}</b> <span class="mut">(${s.date})</span></div><span class="badge gold mono">+${Number(s.nbp||0).toLocaleString()}</span></div>`).join("");
-    kpiEditor.innerHTML = (state.kpis || []).map(k => `<div class="list-row" data-kpi="${k.name}"><b>${k.name.replace(/_/g," ")}</b><div style="display:flex;gap:8px;width:210px"><input type="number" class="k-target" value="${k.target}" style="margin:0"><input type="number" class="k-actual" value="${k.actual}" style="margin:0"></div></div>`).join("");
+    renderKpiMatrix();
 
     const activeVaults = (state.vaults || []).filter(v => v.status === "Active");
     const sum = activeVaults.reduce((a, b) => a + Number(b.monthlySave || 0), 0);
@@ -444,21 +605,27 @@
       }
     } catch (e) {
       connDot.style.background = "#f59e0b";
-      connTxt.textContent = "Instant Local Mode (Sheet permission pending)";
+      connTxt.textContent = "Local Mode Ready";
       render();
     }
   }
 
-  function depositEmergency(amt) {
-    state.emergency100k = Number(state.emergency100k || 0) + Number(amt || 0);
-    saveLocal(); render();
-    bgPost({ action:"deposit_emergency", addAmount:amt });
-    toast(`🪙 +${Number(amt).toLocaleString()} LKR pushed!`);
-  }
+  function depositEmergency(amt){ state.emergency100k=Number(state.emergency100k||0)+Number(amt||0); saveLocal(); render(); bgPost({action:"deposit_emergency",addAmount:amt}); toast(`🪙 +${Number(amt).toLocaleString()} LKR pushed!`); }
   function depositEmergencyCustom(){ const v=Number(customEmergency.value||0); if(!v) return; customEmergency.value=""; depositEmergency(v); }
   function bumpWater(d){ waterL=Math.max(0,Math.min(5,waterL+d)); state.lastWater=waterL; saveLocal(); renderVisuals(); toast(`💧 ${waterL.toFixed(1)} L`); }
   function addNbp(){ const v=Number(quickNbp.value||0); if(!v) return; const note=quickNbpNote.value.trim()||"TrueWin NBP"; state.totalNbp=Number(state.totalNbp||0)+v; state.sales=[{date:new Date().toISOString().slice(0,10),nbp:v,notes:note},...(state.sales||[])]; quickNbp.value=""; quickNbpNote.value=""; saveLocal(); render(); bgPost({action:"add_sales",nbp:v,notes:note}); toast(`+${v.toLocaleString()} LKR`); }
-  function saveKpis(){ state.kpis=Array.from(document.querySelectorAll("#kpiEditor [data-kpi]")).map(r=>({name:r.dataset.kpi,target:Number(r.querySelector(".k-target").value||0),actual:Number(r.querySelector(".k-actual").value||0)})); saveLocal(); render(); bgPost({action:"update_kpis",items:state.kpis}); toast("8 KPIs saved!"); }
+  function saveKpis(){
+    const m = kpiMonthSel.value || "2027-01";
+    const items = Array.from(document.querySelectorAll("#kpiEditor .kpi-row")).map(r=>({
+      name: r.dataset.kpi,
+      target: Number(r.querySelector(".k-target").value||0),
+      actual: Number(r.querySelector(".k-actual").value||0)
+    }));
+    state.kpiByMonth[m] = items;
+    saveLocal(); renderKpiMatrix();
+    bgPost({ action:"update_kpis", month:m, items });
+    toast(`${m} KPIs saved!`);
+  }
   function saveCheckin(){ const on=k=>document.querySelector(`#habitChips [data-k="${k}"]`).classList.contains("on"); const d=Number(drinksToday.value||0); state.drinksMonth=Number(state.drinksMonth||0)+d; state.lastScore=100; saveLocal(); render(); bgPost({action:"save_checkin",data:{date:new Date().toISOString().slice(0,10),waterL,sugarFree:on("sugar"),workoutDone:on("workout"),moneyCheck:on("money"),drinksCount:d,pagesRead:Number(pages.value||0),top3:[t1.value.trim(),t2.value.trim(),t3.value.trim()]}}); toast("Saved & Calendar synced!"); }
   function addVault(){ if(!vName.value.trim()||!vAmt.value) return; const amt=Number(vAmt.value), freq=Math.max(1,Number(vFreq.value||1)), ms=vType.value==="Sinking"?Math.ceil(amt/freq):amt; const nv={id:"V_"+Date.now(),name:vName.value.trim(),type:vType.value,amount:amt,monthlySave:ms,savedSoFar:0,status:"Active"}; state.vaults.push(nv); vName.value=""; vAmt.value=""; saveLocal(); render(); bgPost({action:"add_vault",name:nv.name,type:nv.type,amount:amt,freqMonths:freq}); toast("Vault added!"); }
   function depositVault(id,amt){ state.vaults=state.vaults.map(v=>v.id===id?{...v,savedSoFar:Number(v.savedSoFar||0)+amt}:v); saveLocal(); render(); bgPost({action:"deposit_vault",id,addAmount:amt}); toast("Saved!"); }
@@ -467,7 +634,6 @@
   function addTrip(){ const trip={date:new Date().toISOString().slice(0,10),district:tripDistrict.value,place:tripPlace.value.trim(),cost:Number(tripCost.value||0),note:tripNote.value.trim()}; state.trips.push(trip); tripPlace.value=""; tripCost.value=""; tripNote.value=""; saveLocal(); render(); bgPost({action:"add_trip",...trip}); toast("Pinned on SL Map!"); }
 
   render();
-  syncFromSheet(false);
 </script>
 </body>
 </html>
