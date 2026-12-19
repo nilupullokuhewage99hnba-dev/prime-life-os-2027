@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070914" />
-  <title>PRIME LIFE OS • 2027 V3 Ultimate</title>
+  <title>PRIME LIFE OS • 2027 FINAL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #060812;
-      --panel: rgba(15, 21, 38, 0.74);
-      --line: rgba(148, 163, 255, 0.2);
+      --panel: rgba(15, 21, 38, 0.78);
+      --line: rgba(148, 163, 255, 0.22);
       --line-hi: rgba(56, 189, 248, 0.55);
       --em: #10b981;
       --cyan: #22d3ee;
@@ -25,44 +25,25 @@
     }
     * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
     .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    body { margin: 0; min-height: 100vh; color: var(--txt); padding: 16px 16px 116px; background: var(--bg); overflow-x: hidden; }
 
-    body {
-      margin: 0; min-height: 100vh; color: var(--txt); padding: 16px 16px 116px;
-      background: var(--bg); overflow-x: hidden; position: relative;
-    }
-
-    /* Multi-Color Aurora Mesh Motion */
     .aurora { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
-    .orb { position: absolute; border-radius: 999px; filter: blur(100px); opacity: .44; animation: drift 15s ease-in-out infinite alternate; }
+    .orb { position: absolute; border-radius: 999px; filter: blur(100px); opacity: .42; animation: drift 15s ease-in-out infinite alternate; }
     .orb.a { width: 520px; height: 520px; top: -140px; left: -100px; background: radial-gradient(circle, #06b6d4, transparent 70%); }
     .orb.b { width: 500px; height: 500px; top: 10%; right: -140px; background: radial-gradient(circle, #a855f7, transparent 70%); animation-delay: -5s; }
-    .orb.c { width: 520px; height: 520px; bottom: -180px; left: 22%; background: radial-gradient(circle, #f59e0b, transparent 70%); animation-delay: -9s; opacity: .34; }
-    .orb.d { width: 420px; height: 420px; bottom: 12%; right: 12%; background: radial-gradient(circle, #10b981, transparent 70%); animation-delay: -3s; opacity: .3; }
-    @keyframes drift {
-      0% { transform: translate(0,0) scale(1); }
-      50% { transform: translate(34px,-24px) scale(1.08); }
-      100% { transform: translate(-26px,36px) scale(.95); }
-    }
+    .orb.c { width: 520px; height: 520px; bottom: -180px; left: 22%; background: radial-gradient(circle, #f59e0b, transparent 70%); animation-delay: -9s; opacity: .32; }
+    @keyframes drift { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(28px,-24px) scale(1.07); } }
 
     .app { max-width: 1160px; margin: 0 auto; display: grid; gap: 16px; }
-
     .glass {
-      position: relative; overflow: hidden;
-      background: var(--panel); border: 1px solid var(--line); border-radius: 26px;
-      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); padding: 20px;
+      position: relative; overflow: hidden; background: var(--panel); border: 1px solid var(--line);
+      border-radius: 26px; backdrop-filter: blur(22px); padding: 20px;
       box-shadow: 0 22px 55px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.09);
-      transition: transform .3s cubic-bezier(.22,1,.36,1), border-color .3s ease;
+      transition: transform .25s ease, border-color .25s ease;
     }
-    .glass::after {
-      content: ""; position: absolute; top: 0; left: -120%; width: 65%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent);
-      transform: skewX(-22deg); transition: left .9s ease; pointer-events: none;
-    }
-    .glass:hover::after { left: 160%; }
-    .glass:hover { transform: translateY(-3px); border-color: var(--line-hi); }
-
+    .glass:hover { transform: translateY(-2px); border-color: var(--line-hi); }
     .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
 
     .title-grad {
@@ -72,73 +53,41 @@
       animation: gradShift 7s linear infinite;
     }
     @keyframes gradShift { to { background-position: 220% center; } }
-
     .sec-title { font-size: 16px; font-weight: 800; }
     .num-lg { font-size: 28px; font-weight: 800; margin: 4px 0; }
     .mut { color: var(--mut); font-size: 12.5px; }
 
-    .badge {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 700;
-      background: rgba(34,211,238,.14); border: 1px solid rgba(34,211,238,.35); color: #a5f3fc;
-    }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(34,211,238,.14); border: 1px solid rgba(34,211,238,.35); color: #a5f3fc; }
     .badge.gold { background: rgba(245,158,11,.16); border-color: rgba(251,191,36,.42); color: #fde68a; }
     .badge.violet { background: rgba(168,85,247,.16); border-color: rgba(192,132,252,.42); color: #e9d5ff; }
     .badge.em { background: rgba(16,185,129,.16); border-color: rgba(52,211,153,.42); color: #a7f3d0; }
 
-    .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--em); box-shadow: 0 0 12px var(--em); animation: pulse 1.8s infinite; }
-    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
-
-    .banner {
-      padding: 15px 18px; border-radius: 20px; font-size: 13.5px; font-weight: 700;
-      border: 1px solid rgba(52,211,153,.45);
-      background: linear-gradient(90deg, rgba(16,185,129,.2), rgba(56,189,248,.16), rgba(168,85,247,.16));
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--em); box-shadow: 0 0 12px var(--em); }
+    .banner { padding: 15px 18px; border-radius: 20px; font-size: 13.5px; font-weight: 700; border: 1px solid rgba(52,211,153,.45); background: linear-gradient(90deg, rgba(16,185,129,.2), rgba(56,189,248,.16), rgba(168,85,247,.16)); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .banner.alert { border-color: rgba(251,113,133,.55); background: linear-gradient(90deg, rgba(225,29,72,.24), rgba(168,85,247,.16)); }
 
-    .btn {
-      padding: 10px 15px; border-radius: 14px; border: 0; cursor: pointer; font-weight: 800; font-size: 12.5px;
-      background: linear-gradient(135deg, var(--cyan), var(--em)); color: #04131c;
-      box-shadow: 0 8px 24px rgba(34,211,238,.24); transition: transform .15s ease;
-    }
+    .btn { padding: 10px 15px; border-radius: 14px; border: 0; cursor: pointer; font-weight: 800; font-size: 12.5px; background: linear-gradient(135deg, var(--cyan), var(--em)); color: #04131c; transition: transform .12s ease; }
     .btn:active { transform: scale(.95); }
     .btn.gold { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: #271502; }
     .btn.violet { background: linear-gradient(135deg, #d8b4fe, var(--violet)); color: #19072b; }
-    .btn.ghost { background: rgba(255,255,255,.06); color: var(--txt); border: 1px solid var(--line); box-shadow: none; }
+    .btn.ghost { background: rgba(255,255,255,.06); color: var(--txt); border: 1px solid var(--line); }
     .btn.sm { padding: 7px 11px; font-size: 11.5px; border-radius: 11px; }
 
-    input, select {
-      width: 100%; padding: 10px 13px; border-radius: 14px; border: 1px solid var(--line);
-      background: rgba(5, 9, 20, .65); color: var(--txt); font-size: 13px; margin-top: 6px; outline: none;
-    }
-    input:focus, select:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34,211,238,.18); }
-
+    input, select { width: 100%; padding: 10px 13px; border-radius: 14px; border: 1px solid var(--line); background: rgba(5, 9, 20, .65); color: var(--txt); font-size: 13px; margin-top: 6px; outline: none; }
     .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 10px; }
-    .fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--em)); transition: width 1s cubic-bezier(.22,1,.36,1); }
+    .fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--em)); transition: width .45s ease; }
     .fill.gold { background: linear-gradient(90deg, #f59e0b, #fde047); }
     .fill.violet { background: linear-gradient(90deg, #8b5cf6, #e879f9); }
     .fill.warn { background: linear-gradient(90deg, #e11d48, var(--coral)); }
 
     .page { display: none; }
-    .page.active { display: grid; gap: 16px; animation: pageIn .35s ease; }
-    @keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-
-    .list-row {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 13px 15px; border-radius: 18px; background: rgba(255,255,255,.035);
-      border: 1px solid rgba(255,255,255,.07); margin-top: 10px;
-    }
+    .page.active { display: grid; gap: 16px; }
+    .list-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 15px; border-radius: 18px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.07); margin-top: 10px; }
     .blur { filter: blur(9px); user-select: none; }
 
-    /* Visual Stages */
-    .visual-box {
-      display: grid; place-items: center; padding: 14px; border-radius: 22px;
-      background: radial-gradient(circle at 50% 35%, rgba(56,189,248,.14), rgba(5,8,18,.78));
-      border: 1px solid var(--line);
-    }
-    .coin-pop { animation: coinDrop .55s cubic-bezier(.22,1,.36,1); }
-    @keyframes coinDrop { 0% { transform: translateY(-22px) scale(.8); opacity: 0; } 100% { transform: none; opacity: 1; } }
+    .visual-box { display: grid; place-items: center; padding: 14px; border-radius: 22px; background: radial-gradient(circle at 50% 35%, rgba(56,189,248,.14), rgba(5,8,18,.78)); border: 1px solid var(--line); }
+    .coin-pop { animation: coinDrop .4s ease; }
+    @keyframes coinDrop { from { transform: translateY(-16px) scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
     .wave-shift { animation: waveMove 3.2s ease-in-out infinite alternate; }
     @keyframes waveMove { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
 
@@ -146,65 +95,50 @@
     .chip { padding: 8px 13px; border-radius: 13px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--mut); font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .chip.on { background: rgba(34,211,238,.2); border-color: var(--cyan); color: #fff; }
 
-    .dock {
-      position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40;
-      display: flex; gap: 4px; padding: 7px; border-radius: 999px;
-      background: rgba(8, 12, 24, .92); border: 1px solid var(--line-hi);
-      backdrop-filter: blur(22px); box-shadow: 0 18px 45px rgba(0,0,0,.65);
-      max-width: 96vw; overflow-x: auto;
-    }
+    .dock { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 40; display: flex; gap: 4px; padding: 7px; border-radius: 999px; background: rgba(8, 12, 24, .92); border: 1px solid var(--line-hi); backdrop-filter: blur(22px); max-width: 96vw; overflow-x: auto; }
     .nav { padding: 10px 14px; border-radius: 999px; border: 0; background: transparent; color: var(--mut); font-weight: 700; font-size: 12px; cursor: pointer; white-space: nowrap; }
-    .nav.active { background: linear-gradient(135deg, rgba(34,211,238,.26), rgba(168,85,247,.24)); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+    .nav.active { background: linear-gradient(135deg, rgba(34,211,238,.26), rgba(168,85,247,.24)); color: #fff; }
 
-    .toast {
-      position: fixed; right: 18px; top: 18px; z-index: 60; padding: 13px 18px; border-radius: 16px;
-      background: #0c172e; border: 1px solid var(--cyan); color: #e0f2fe; font-size: 13px; font-weight: 700;
-      opacity: 0; transform: translateY(-12px); transition: .28s ease; pointer-events: none;
-    }
+    .toast { position: fixed; right: 18px; top: 18px; z-index: 60; padding: 12px 16px; border-radius: 16px; background: #0c172e; border: 1px solid var(--cyan); color: #e0f2fe; font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(-12px); transition: .22s ease; pointer-events: none; }
     .toast.show { opacity: 1; transform: none; }
     .pulse-ring { animation: radar 2.2s ease-out infinite; transform-origin: center; }
     @keyframes radar { 0% { r: 5; opacity: .9; } 100% { r: 18; opacity: 0; } }
   </style>
 </head>
 <body>
-<div class="aurora">
-  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="orb d"></div>
-</div>
+<div class="aurora"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
 
 <div class="app">
   <div class="glass row">
     <div>
       <div class="row" style="justify-content:flex-start;gap:10px">
-        <div class="title-grad">PRIME LIFE OS • 2027 V3</div>
+        <div class="title-grad">PRIME LIFE OS • 2027 FINAL</div>
         <span class="badge gold">100K COIN VAULT</span>
-        <span class="badge violet">BIO MOTION</span>
+        <span class="badge violet">INSTANT SYNC</span>
       </div>
       <div class="row" style="justify-content:flex-start;gap:8px;margin-top:5px">
         <span class="dot" id="connDot"></span>
-        <span class="mut" id="connTxt">Connecting to Google Sheet...</span>
+        <span class="mut" id="connTxt">Instant Mode Ready (Auto-Syncing...)</span>
       </div>
     </div>
     <div class="row" style="gap:8px">
       <button class="btn ghost" onclick="toggleVaultLock()">🔒 Privacy Blur</button>
-      <button class="btn" onclick="syncFromSheet(true)">↻ Sync Live</button>
+      <button class="btn" onclick="syncFromSheet(true)">↻ Sync Sheet</button>
     </div>
   </div>
 
   <div class="banner" id="drinksBanner">
-    <span>🏆 Checking Drinks ≤ 3 Monthly Bonus...</span>
+    <span>🏆 Drinks ≤ 3 Bonus Active</span>
     <span class="badge em" id="drinksBadge">0 / 4 DAYS</span>
   </div>
 
-  <!-- ==================== 1. COMMAND + 100K COIN VAULT ==================== -->
   <div class="page active" id="p-cmd">
     <div class="grid-2">
-      <!-- 100,000 LKR Animated Coin-Stack Emergency Vault -->
       <div class="glass vault-sec">
         <div class="row">
           <div>
             <div class="badge gold">🪙 EMERGENCY PUSH CHALLENGE</div>
-            <div class="sec-title" style="margin-top:6px">100,000 LKR සේප්පුව (Coin Vault)</div>
-            <div class="mut">Daily එකතු කරන සල්ලි මෙතනින් දාන්න — සේප්පුව කාසි වලින් පිරෙනවා!</div>
+            <div class="sec-title" style="margin-top:6px">100,000 LKR සේප්පුව</div>
           </div>
           <div class="mono" style="text-align:right">
             <div class="num-lg" id="e100kVal" style="color:var(--gold2)">0</div>
@@ -215,26 +149,20 @@
         <div class="visual-box" style="margin-top:12px">
           <svg viewBox="0 0 260 175" style="width:100%;max-width:290px;height:auto">
             <defs>
-              <clipPath id="vaultClip">
-                <rect x="44" y="28" width="172" height="118" rx="22"/>
-              </clipPath>
               <linearGradient id="coinGrad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#fde047"/>
                 <stop offset="100%" stop-color="#d97706"/>
               </linearGradient>
             </defs>
-            <!-- Vault Outer Safe -->
-            <rect x="38" y="22" width="184" height="130" rx="26" fill="rgba(15,23,42,.85)" stroke="#fbbf24" stroke-width="3"/>
-            <!-- Animated Fill Level -->
-            <g clip-path="url(#vaultClip)">
-              <rect id="vaultFillRect" x="44" y="146" width="172" height="0" fill="url(#coinGrad)" opacity=".88" style="transition:all .8s cubic-bezier(.22,1,.36,1)"/>
-              <g id="coinStackLayer"></g>
-            </g>
-            <!-- Safe Door Wheel & Lock -->
-            <circle cx="192" cy="87" r="14" fill="rgba(2,6,23,.7)" stroke="#f8fafc" stroke-width="2"/>
-            <line x1="182" y1="87" x2="202" y2="87" stroke="#fde047" stroke-width="2"/>
-            <line x1="192" y1="77" x2="192" y2="97" stroke="#fde047" stroke-width="2"/>
-            <text id="vaultPctText" x="115" y="95" text-anchor="middle" fill="#fff" font-size="22" font-weight="800" font-family="JetBrains Mono">0%</text>
+            <rect x="34" y="18" width="192" height="140" rx="26" fill="rgba(15,23,42,.75)" stroke="#fbbf24" stroke-width="3"/>
+            <rect x="44" y="28" width="128" height="120" rx="18" fill="rgba(2,6,23,.92)" stroke="rgba(251,191,36,.35)"/>
+            <rect id="vaultFillRect" x="44" y="148" width="128" height="0" rx="14" fill="url(#coinGrad)" opacity=".9"/>
+            <g id="coinStackLayer"></g>
+            <text id="vaultPctText" x="108" y="96" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800" font-family="JetBrains Mono">0%</text>
+            <circle cx="198" cy="88" r="16" fill="rgba(2,6,23,.85)" stroke="#fde047" stroke-width="2.4"/>
+            <circle cx="198" cy="88" r="5" fill="#fbbf24"/>
+            <line x1="184" y1="88" x2="212" y2="88" stroke="#fde047" stroke-width="2"/>
+            <line x1="198" y1="74" x2="198" y2="102" stroke="#fde047" stroke-width="2"/>
           </svg>
         </div>
 
@@ -250,7 +178,6 @@
         </div>
       </div>
 
-      <!-- MDRT + Drinks + Monthly Load -->
       <div style="display:grid;gap:16px">
         <div class="glass">
           <div class="mut">2027 Personal MDRT (NBP Target)</div>
@@ -258,7 +185,6 @@
           <div class="mut mono" id="nbpGap">Gap: 10,346,100 LKR</div>
           <div class="bar"><div class="fill gold" id="nbpBar"></div></div>
         </div>
-
         <div class="grid-2">
           <div class="glass">
             <div class="mut">Drinks Cap (≤3 Bonus)</div>
@@ -274,88 +200,43 @@
       </div>
     </div>
 
-    <!-- BIO-MOTION HABIT TRACKER: Human Body Water Fill + Human Brain Knowledge Fill -->
     <div class="grid-2">
       <div class="glass">
-        <div class="row">
-          <div>
-            <div class="badge">💧 HUMAN BODY WATER MOTION</div>
-            <div class="sec-title" style="margin-top:6px">Water Intake Fill</div>
-          </div>
-          <span class="badge mono" id="waterBadge">2.5 L</span>
-        </div>
+        <div class="row"><div class="sec-title">💧 Human Body Water Fill</div><span class="badge mono" id="waterBadge">2.5 L</span></div>
         <div class="visual-box" style="margin-top:10px">
-          <svg viewBox="0 0 180 210" style="width:165px;height:auto">
-            <defs>
-              <clipPath id="bodyClip">
-                <!-- Human Silhouette -->
-                <circle cx="90" cy="30" r="18"/>
-                <path d="M52,66 Q90,52 128,66 L136,118 L116,118 L116,196 L96,196 L94,132 L86,132 L84,196 L64,196 L64,118 L44,118 Z"/>
-              </clipPath>
-              <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="100%" stop-color="#0284c7"/>
-              </linearGradient>
-            </defs>
+          <svg viewBox="0 0 180 210" style="width:160px;height:auto">
+            <defs><clipPath id="bodyClip"><circle cx="90" cy="30" r="18"/><path d="M52,66 Q90,52 128,66 L136,118 L116,118 L116,196 L96,196 L94,132 L86,132 L84,196 L64,196 L64,118 L44,118 Z"/></clipPath></defs>
             <g clip-path="url(#bodyClip)">
               <rect x="0" y="0" width="180" height="210" fill="rgba(148,163,184,.12)"/>
-              <g class="wave-shift">
-                <rect id="waterRect" x="-15" y="105" width="210" height="120" fill="url(#waterGrad)" opacity=".85" style="transition:y .7s ease"/>
-              </g>
+              <g class="wave-shift"><rect id="waterRect" x="-15" y="105" width="210" height="120" fill="#38bdf8" opacity=".85"/></g>
             </g>
             <circle cx="90" cy="30" r="18" fill="none" stroke="#38bdf8" stroke-width="2"/>
-            <path d="M52,66 Q90,52 128,66 L136,118 L116,118 L116,196 L96,196 L94,132 L86,132 L84,196 L64,196 L64,118 L44,118 Z"
-                  fill="none" stroke="#38bdf8" stroke-width="2"/>
+            <path d="M52,66 Q90,52 128,66 L136,118 L116,118 L116,196 L96,196 L94,132 L86,132 L84,196 L64,196 L64,118 L44,118 Z" fill="none" stroke="#38bdf8" stroke-width="2"/>
           </svg>
         </div>
         <div class="row" style="margin-top:8px">
           <button class="btn sm ghost" onclick="bumpWater(-0.5)">-0.5L</button>
-          <button class="btn sm" onclick="bumpWater(0.5)">+0.5L Drink Water</button>
+          <button class="btn sm" onclick="bumpWater(0.5)">+0.5L</button>
         </div>
       </div>
 
       <div class="glass">
-        <div class="row">
-          <div>
-            <div class="badge violet">🧠 HUMAN BRAIN KNOWLEDGE MOTION</div>
-            <div class="sec-title" style="margin-top:6px">Reading & Neural Fill</div>
-          </div>
-          <span class="badge violet mono" id="brainBadge">0%</span>
-        </div>
+        <div class="row"><div class="sec-title">🧠 Human Brain Knowledge Fill</div><span class="badge violet mono" id="brainBadge">0%</span></div>
         <div class="visual-box" style="margin-top:10px">
-          <svg viewBox="0 0 220 180" style="width:190px;height:auto">
-            <defs>
-              <clipPath id="brainClip">
-                <path d="M110,28 C76,24 52,46 50,74 C30,84 26,114 44,132 C50,152 74,160 98,154 L110,154 L122,154 C146,160 170,152 176,132 C194,114 190,84 170,74 C168,46 144,24 110,28 Z"/>
-              </clipPath>
-              <linearGradient id="brainGrad" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0%" stop-color="#7c3aed"/>
-                <stop offset="60%" stop-color="#c084fc"/>
-                <stop offset="100%" stop-color="#22d3ee"/>
-              </linearGradient>
-            </defs>
+          <svg viewBox="0 0 220 180" style="width:185px;height:auto">
+            <defs><clipPath id="brainClip"><path d="M110,28 C76,24 52,46 50,74 C30,84 26,114 44,132 C50,152 74,160 98,154 L110,154 L122,154 C146,160 170,152 176,132 C194,114 190,84 170,74 C168,46 144,24 110,28 Z"/></clipPath></defs>
             <g clip-path="url(#brainClip)">
               <rect x="0" y="0" width="220" height="180" fill="rgba(168,85,247,.12)"/>
-              <rect id="brainRect" x="0" y="180" width="220" height="180" fill="url(#brainGrad)" opacity=".85" style="transition:y .8s ease"/>
+              <rect id="brainRect" x="0" y="180" width="220" height="180" fill="#c084fc" opacity=".85"/>
             </g>
-            <path d="M110,28 C76,24 52,46 50,74 C30,84 26,114 44,132 C50,152 74,160 98,154 L110,154 L122,154 C146,160 170,152 176,132 C194,114 190,84 170,74 C168,46 144,24 110,28 Z"
-                  fill="none" stroke="#e879f9" stroke-width="2.4"/>
-            <line x1="110" y1="30" x2="110" y2="152" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 4"/>
+            <path d="M110,28 C76,24 52,46 50,74 C30,84 26,114 44,132 C50,152 74,160 98,154 L110,154 L122,154 C146,160 170,152 176,132 C194,114 190,84 170,74 C168,46 144,24 110,28 Z" fill="none" stroke="#e879f9" stroke-width="2.4"/>
           </svg>
         </div>
-        <div class="mut" style="text-align:center">Books tab එකේ පිටු update කරද්දී මොළය fill වෙනවා</div>
       </div>
     </div>
 
-    <!-- Night Check-in + Calendar Sync -->
     <div class="glass">
-      <div class="row">
-        <div>
-          <div class="sec-title">Night Ritual → Google Calendar Auto-Sync</div>
-          <div class="mut">හෙට Top 3 priorities දාලා Save කළ ගමන් Google Calendar එකට auto-add වෙනවා</div>
-        </div>
-        <span class="badge em">Calendar Sync</span>
-      </div>
+      <div class="sec-title">Night Ritual → Calendar Auto-Sync</div>
       <div class="chip-row" id="habitChips">
         <button type="button" class="chip on" data-k="sugar" onclick="toggleChip(this)">✓ Sugar-Free</button>
         <button type="button" class="chip on" data-k="workout" onclick="toggleChip(this)">✓ Workout/Walk</button>
@@ -363,43 +244,34 @@
       </div>
       <div class="grid-3" style="margin-top:10px">
         <div><label class="mut">Drinks Today (0/1)</label><input id="drinksToday" type="number" min="0" max="1" value="0"></div>
-        <div><label class="mut">Pages Read Today</label><input id="pages" type="number" value="10"></div>
-        <div><label class="mut">Tomorrow Top 1 (08:30 MDRT)</label><input id="t1" placeholder="2 proposals"></div>
-        <div><label class="mut">Tomorrow Top 2 (11:00 Team KPI)</label><input id="t2" placeholder="Recruitment follow-up"></div>
-        <div><label class="mut">Tomorrow Top 3 (20:30 Habit)</label><input id="t3" placeholder="Evening walk"></div>
-        <div style="display:flex;align-items:flex-end"><button class="btn" style="width:100%" onclick="saveCheckin()">Save & Sync Calendar</button></div>
+        <div><label class="mut">Pages Read</label><input id="pages" type="number" value="10"></div>
+        <div><label class="mut">Tomorrow Top 1</label><input id="t1" placeholder="Sales / MDRT"></div>
+        <div><label class="mut">Tomorrow Top 2</label><input id="t2" placeholder="Team KPI"></div>
+        <div><label class="mut">Tomorrow Top 3</label><input id="t3" placeholder="Habit reset"></div>
+        <div style="display:flex;align-items:flex-end"><button class="btn" style="width:100%" onclick="saveCheckin()">Save Check-in</button></div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 2. QUICK NBP & 8 TEAM KPIS ==================== -->
   <div class="page" id="p-kpi">
     <div class="grid-2">
       <div class="glass">
         <div class="sec-title">Quick NBP Entry (MDRT)</div>
-        <div class="mut">TrueWin වලින් client/policy details update වෙන නිසා NBP විතරක් දාන්න</div>
         <input id="quickNbp" type="number" placeholder="NBP Amount (LKR)">
-        <input id="quickNbpNote" placeholder="Optional note (e.g. TrueWin batch)">
+        <input id="quickNbpNote" placeholder="Optional note (TrueWin)">
         <button class="btn gold" style="margin-top:12px;width:100%" onclick="addNbp()">+ Add NBP</button>
         <div id="salesList" style="margin-top:12px"></div>
       </div>
       <div class="glass">
-        <div class="row">
-          <div class="sec-title">HNB Team Manager KPIs (8)</div>
-          <button class="btn" onclick="saveKpis()">Save All 8</button>
-        </div>
+        <div class="row"><div class="sec-title">HNB Team Manager KPIs (8)</div><button class="btn" onclick="saveKpis()">Save All 8</button></div>
         <div id="kpiEditor"></div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 3. MONEY VAULTS ==================== -->
   <div class="page" id="p-vault">
     <div class="glass vault-sec">
-      <div class="row">
-        <div class="sec-title">Money Vaults & Sinking Funds</div>
-        <span class="badge em mono" id="vaultTotal">Active: 0 LKR/mo</span>
-      </div>
+      <div class="row"><div class="sec-title">Money Vaults</div><span class="badge em mono" id="vaultTotal">Active: 0 LKR/mo</span></div>
       <div id="vaultList"></div>
       <div class="grid-3" style="margin-top:14px">
         <input id="vName" placeholder="Name">
@@ -411,10 +283,9 @@
     </div>
   </div>
 
-  <!-- ==================== 4. BOOKS ==================== -->
   <div class="page" id="p-books">
     <div class="glass">
-      <div class="sec-title">Books Library (Brain Fill Source)</div>
+      <div class="sec-title">Books Library</div>
       <div class="grid-3" style="margin-top:10px">
         <input id="bTitle" placeholder="Book Title">
         <input id="bTotal" type="number" placeholder="Total Pages">
@@ -425,25 +296,14 @@
     </div>
   </div>
 
-  <!-- ==================== 5. SRI LANKA 25-DISTRICT MAP ==================== -->
   <div class="page" id="p-map">
     <div class="glass">
-      <div class="row">
-        <div class="sec-title">Sri Lanka 2027 Expedition Map</div>
-        <span class="badge gold mono" id="tripSummaryBadge">0 Trips • 0 LKR</span>
-      </div>
+      <div class="row"><div class="sec-title">Sri Lanka 2027 Map</div><span class="badge gold mono" id="tripSummaryBadge">0 Trips • 0 LKR</span></div>
       <div class="grid-2" style="margin-top:14px">
         <div class="visual-box">
           <svg viewBox="0 0 300 440" style="width:100%;max-width:320px;height:auto">
-            <defs>
-              <linearGradient id="slGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="rgba(34,211,238,.32)" />
-                <stop offset="55%" stop-color="rgba(168,85,247,.26)" />
-                <stop offset="100%" stop-color="rgba(16,185,129,.35)" />
-              </linearGradient>
-            </defs>
-            <path d="M118,16 L138,14 L146,24 L132,33 L142,42 L156,64 L176,96 L198,136 L218,178 L234,225 L238,268 L228,312 L206,352 L176,385 L142,406 L114,412 L92,398 L78,368 L72,326 L68,282 L72,240 L66,198 L74,158 L86,120 L98,84 L106,52 Z"
-                  fill="url(#slGrad)" stroke="#38bdf8" stroke-width="2.4"/>
+            <defs><linearGradient id="slGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="rgba(34,211,238,.32)"/><stop offset="55%" stop-color="rgba(168,85,247,.26)"/><stop offset="100%" stop-color="rgba(16,185,129,.35)"/></linearGradient></defs>
+            <path d="M118,16 L138,14 L146,24 L132,33 L142,42 L156,64 L176,96 L198,136 L218,178 L234,225 L238,268 L228,312 L206,352 L176,385 L142,406 L114,412 L92,398 L78,368 L72,326 L68,282 L72,240 L66,198 L74,158 L86,120 L98,84 L106,52 Z" fill="url(#slGrad)" stroke="#38bdf8" stroke-width="2.4"/>
             <g id="pins"></g>
           </svg>
         </div>
@@ -467,11 +327,11 @@
   <button class="nav" onclick="openTab('books', this)">🧠 Books</button>
   <button class="nav" onclick="openTab('map', this)">🗺️ SL Map</button>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
   const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbycStNyqu7LCEhE6Kqo1tEYYvnjsiS7TsUenzi6q2_CiZif95OyLuNTHIbzn8J3Du4Q_w/exec";
+  const STORAGE_KEY = "PRIME_LIFE_OS_2027_STATE";
   const SL_DISTRICTS = {
     "Jaffna":[126,22],"Kilinochchi":[134,48],"Mannar":[104,86],"Mullaitivu":[154,68],"Vavuniya":[136,96],
     "Trincomalee":[178,122],"Anuradhapura":[132,134],"Polonnaruwa":[168,166],"Puttalam":[84,174],
@@ -480,40 +340,48 @@
     "Monaragala":[196,308],"Kalutara":[88,312],"Ratnapura (Sinharaja)":[124,316],"Galle":[104,384],
     "Matara (Deniyaya)":[134,392],"Hambantota":[176,374]
   };
+  const KPI_NAMES = ["NOP","NBP","FP","MCFP","Recruitment","P_Category","Active_Team_Members","GWP"];
 
   let vaultLocked = false, waterL = 2.5;
-  let state = { mdrtTarget:10346100, totalNbp:0, sales:[], kpis:[], vaults:[], emergency100k:0, drinksMonth:0, drinksCap:4, lastScore:0, lastWater:2.5, books:[], trips:[] };
+  let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+    mdrtTarget: 10346100, totalNbp: 0, sales: [],
+    kpis: KPI_NAMES.map(n => ({ name: n, target: 0, actual: 0 })),
+    vaults: [
+      { id:"V1", name:"BOC Loan", type:"Fixed", amount:12000, monthlySave:12000, savedSoFar:0, status:"Active" },
+      { id:"V8", name:"Emergency Lockbox", type:"Emergency", amount:10000, monthlySave:10000, savedSoFar:0, status:"Active" },
+      { id:"V9", name:"Travel Fund Vault", type:"Travel", amount:10000, monthlySave:10000, savedSoFar:0, status:"Active" }
+    ],
+    emergency100k: 0, drinksMonth: 0, drinksCap: 4, lastScore: 80, lastWater: 2.5, books: [], trips: []
+  };
 
   const distSel = document.getElementById("tripDistrict");
   Object.keys(SL_DISTRICTS).forEach(d => { const o = document.createElement("option"); o.value=o.textContent=d; if(d==="Matara (Deniyaya)") o.selected=true; distSel.appendChild(o); });
 
-  function toast(m){ const el=document.getElementById("toast"); el.textContent=m; el.classList.add("show"); clearTimeout(window._t); window._t=setTimeout(()=>el.classList.remove("show"),2800); }
+  function saveLocal(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  function toast(m){ const el=document.getElementById("toast"); el.textContent=m; el.classList.add("show"); clearTimeout(window._t); window._t=setTimeout(()=>el.classList.remove("show"),2200); }
   function openTab(id,el){ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active")); document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active")); document.getElementById("p-"+id).classList.add("active"); el.classList.add("active"); }
   function toggleChip(el){ el.classList.toggle("on"); }
   function toggleVaultLock(){ vaultLocked=!vaultLocked; document.querySelectorAll(".vault-sec").forEach(e=>e.classList.toggle("blur",vaultLocked)); toast(vaultLocked?"Vaults blurred":"Vaults unlocked"); }
 
   function renderVisuals() {
-    // 100K Coin Safe Fill
     const eAmt = Number(state.emergency100k || 0);
-    const ePct = Math.min(100, (eAmt / 100000) * 100);
+    const ePct = Math.max(0, Math.min(100, (eAmt / 100000) * 100));
     e100kVal.textContent = eAmt.toLocaleString();
     e100kRem.textContent = `Left: ${Math.max(0, 100000 - eAmt).toLocaleString()} LKR`;
     vaultPctText.textContent = ePct.toFixed(0) + "%";
-    const fillH = (ePct / 100) * 118;
-    vaultFillRect.setAttribute("y", 146 - fillH);
+    const fillH = (ePct / 100) * 120;
+    vaultFillRect.setAttribute("y", 148 - fillH);
     vaultFillRect.setAttribute("height", fillH);
 
-    const coins = Math.min(14, Math.floor(ePct / 7));
+    const coins = eAmt > 0 ? Math.max(1, Math.min(20, Math.ceil(ePct / 5))) : 0;
     coinStackLayer.innerHTML = Array.from({ length: coins }).map((_, i) =>
-      `<ellipse class="coin-pop" cx="${70 + (i % 4) * 26}" cy="${140 - Math.floor(i / 4) * 12}" rx="12" ry="5" fill="#fef08a" stroke="#b45309" stroke-width="1.2"/>`
+      `<ellipse class="coin-pop" cx="${66 + (i % 4) * 28}" cy="${140 - Math.floor(i / 4) * 11}" rx="12" ry="4.8" fill="#fef08a" stroke="#92400e" stroke-width="1.3"/>`
     ).join("");
 
-    // Body Water Fill (Target 3.0L)
-    const wPct = Math.min(100, (waterL / 3.0) * 100);
+    const wPct = Math.max(0, Math.min(100, (waterL / 3.0) * 100));
     waterBadge.textContent = `${waterL.toFixed(1)} L`;
     waterRect.setAttribute("y", 200 - (wPct / 100) * 170);
 
-    // Brain Fill from Books
     const books = state.books || [];
     const avgBook = books.length ? books.reduce((a, b) => a + (b.totalPages > 0 ? Math.min(1, b.currentPage / b.totalPages) : 0), 0) / books.length : 0;
     const bPct = Math.round(avgBook * 100);
@@ -522,7 +390,7 @@
   }
 
   function render() {
-    waterL = Number(state.lastWater || waterL || 2.5);
+    waterL = Number(state.lastWater ?? waterL ?? 2.5);
     renderVisuals();
 
     const target = Number(state.mdrtTarget || 10346100), nbp = Number(state.totalNbp || 0);
@@ -537,19 +405,13 @@
     scoreTxt.textContent = Number(state.lastScore || 0);
     drinksBadge.textContent = `${dMonth} / ${dCap} DAYS`;
 
-    if (dMonth <= 3) {
-      drinksBanner.className = "banner";
-      drinksBanner.firstElementChild.textContent = `🏆 සුබ පැතුම්! Drinks ${dMonth}/3 (≤3 Bonus) — සල්ලිත් ඉතුරුයි, health එකත් super!`;
-    } else {
-      drinksBanner.className = "banner alert";
-      drinksBanner.firstElementChild.textContent = `⚠️ Drinks Alert (${dMonth}/${dCap}): Bonus limit පැනලා — next month clean reset කරමු.`;
-    }
+    drinksBanner.className = dMonth <= 3 ? "banner" : "banner alert";
+    drinksBanner.firstElementChild.textContent = dMonth <= 3
+      ? `🏆 සුබ පැතුම්! Drinks ${dMonth}/3 (≤3 Bonus) — සල්ලිත් ඉතුරුයි, health එකත් super!`
+      : `⚠️ Drinks Alert (${dMonth}/${dCap}): Bonus limit පැනලා.`;
 
-    salesList.innerHTML = (state.sales || []).map(s => `<div class="list-row"><div><b>${s.notes || "TrueWin NBP"}</b> <span class="mut">(${s.date})</span></div><span class="badge gold mono">+${Number(s.nbp||0).toLocaleString()}</span></div>`).join("");
-
-    const kpiNames = ["NOP","NBP","FP","MCFP","Recruitment","P_Category","Active_Team_Members","GWP"];
-    const kpis = (state.kpis && state.kpis.length) ? state.kpis : kpiNames.map(n=>({name:n,target:0,actual:0}));
-    kpiEditor.innerHTML = kpis.map(k => `<div class="list-row" data-kpi="${k.name}"><b>${k.name.replace(/_/g," ")}</b><div style="display:flex;gap:8px;width:210px"><input type="number" class="k-target" value="${k.target}" style="margin:0"><input type="number" class="k-actual" value="${k.actual}" style="margin:0"></div></div>`).join("");
+    salesList.innerHTML = (state.sales || []).slice(0, 6).map(s => `<div class="list-row"><div><b>${s.notes || "TrueWin NBP"}</b> <span class="mut">(${s.date})</span></div><span class="badge gold mono">+${Number(s.nbp||0).toLocaleString()}</span></div>`).join("");
+    kpiEditor.innerHTML = (state.kpis || []).map(k => `<div class="list-row" data-kpi="${k.name}"><b>${k.name.replace(/_/g," ")}</b><div style="display:flex;gap:8px;width:210px"><input type="number" class="k-target" value="${k.target}" style="margin:0"><input type="number" class="k-actual" value="${k.actual}" style="margin:0"></div></div>`).join("");
 
     const activeVaults = (state.vaults || []).filter(v => v.status === "Active");
     const sum = activeVaults.reduce((a, b) => a + Number(b.monthlySave || 0), 0);
@@ -557,7 +419,7 @@
     vaultTotal.textContent = `Active: ${sum.toLocaleString()} LKR/mo`;
     vaultList.innerHTML = activeVaults.map(v => `<div class="list-row"><div><b>${v.name}</b> <span class="badge">${v.type}</span><div class="mut mono">Monthly: ${Number(v.monthlySave).toLocaleString()} • Saved: ${Number(v.savedSoFar||0).toLocaleString()}/${Number(v.amount).toLocaleString()}</div></div><div class="row" style="gap:6px"><button class="btn sm" onclick="depositVault('${v.id}',${Number(v.monthlySave||0)})">+ Save</button><button class="btn sm ghost" onclick="completeVault('${v.id}')">Done</button></div></div>`).join("");
 
-    booksList.innerHTML = (state.books || []).map(b => { const p = b.totalPages>0?Math.min(100,Math.round(b.currentPage/b.totalPages*100)):0; return `<div class="list-row" style="flex:1"><div><b>${b.title}</b> <span class="badge violet">${p}%</span><div class="bar"><div class="fill violet" style="width:${p}%"></div></div></div></div>`; }).join("");
+    booksList.innerHTML = (state.books || []).map(b => { const p = b.totalPages>0?Math.min(100,Math.round(b.currentPage/b.totalPages*100)):0; return `<div class="list-row"><div><b>${b.title}</b> <span class="badge violet">${p}%</span><div class="bar"><div class="fill violet" style="width:${p}%"></div></div></div></div>`; }).join("");
 
     const trips = state.trips || [];
     tripSummaryBadge.textContent = `${trips.length} Trips • ${trips.reduce((a,t)=>a+Number(t.cost||0),0).toLocaleString()} LKR`;
@@ -565,21 +427,44 @@
     tripList.innerHTML = trips.slice().reverse().map(t => `<div class="list-row"><div><b>📍 ${t.district}</b> <span class="mut">${t.note||""}</span></div><span class="badge gold mono">${Number(t.cost||0).toLocaleString()}</span></div>`).join("");
   }
 
-  async function syncFromSheet(show=false){ try{ const r=await fetch(`${WEB_APP_URL}?action=state`); const d=await r.json(); if(d&&typeof d.mdrtTarget!=="undefined"){ state=d; connDot.style.background="#10b981"; connTxt.textContent="Live Connected • PRIME_LIFE_OS_2027"; render(); if(show) toast("Synced!"); } }catch(e){ connDot.style.background="#fb7185"; connTxt.textContent="Check Apps Script deployment"; render(); } }
-  async function apiPost(payload){ toast("Syncing to Sheet..."); const r=await fetch(WEB_APP_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}); return r.json(); }
+  function bgPost(payload) {
+    fetch(WEB_APP_URL, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload) }).catch(()=>{});
+  }
 
-  async function depositEmergency(amt){ const o=await apiPost({action:"deposit_emergency",addAmount:amt}); if(o.state) state=o.state; render(); toast(`🪙 +${amt.toLocaleString()} LKR pushed to 100K Safe!`); }
-  function depositEmergencyCustom(){ const v=Number(customEmergency.value||0); if(!v) return toast("Enter amount"); customEmergency.value=""; depositEmergency(v); }
-  function bumpWater(d){ waterL=Math.max(0,Math.min(5,waterL+d)); state.lastWater=waterL; renderVisuals(); toast(`💧 Water: ${waterL.toFixed(1)} L`); }
+  async function syncFromSheet(show=false) {
+    try {
+      const r = await fetch(`${WEB_APP_URL}?action=state`);
+      const d = await r.json();
+      if (d && typeof d.mdrtTarget !== "undefined") {
+        state = { ...state, ...d };
+        saveLocal(); render();
+        connDot.style.background = "#10b981";
+        connTxt.textContent = "Live Synced • PRIME_LIFE_OS_2027";
+        if (show) toast("Sheet synced!");
+      }
+    } catch (e) {
+      connDot.style.background = "#f59e0b";
+      connTxt.textContent = "Instant Local Mode (Sheet permission pending)";
+      render();
+    }
+  }
 
-  async function addNbp(){ const v=Number(quickNbp.value||0); if(!v) return; const o=await apiPost({action:"add_sales",nbp:v,notes:quickNbpNote.value.trim()||"TrueWin NBP"}); if(o.state) state=o.state; quickNbp.value=""; quickNbpNote.value=""; render(); toast(`+${v.toLocaleString()} LKR logged`); }
-  async function saveKpis(){ const items=Array.from(document.querySelectorAll("#kpiEditor [data-kpi]")).map(r=>({name:r.dataset.kpi,target:Number(r.querySelector(".k-target").value||0),actual:Number(r.querySelector(".k-actual").value||0)})); const o=await apiPost({action:"update_kpis",items}); if(o.state) state=o.state; render(); toast("8 KPIs saved!"); }
-  async function saveCheckin(){ const on=k=>document.querySelector(`#habitChips [data-k="${k}"]`).classList.contains("on"); const o=await apiPost({action:"save_checkin",data:{date:new Date().toISOString().slice(0,10),waterL,sugarFree:on("sugar"),workoutDone:on("workout"),moneyCheck:on("money"),drinksCount:Number(drinksToday.value||0),pagesRead:Number(pages.value||0),top3:[t1.value.trim(),t2.value.trim(),t3.value.trim()]}}); if(o.state) state=o.state; render(); toast("Saved & Calendar synced!"); }
-  async function addVault(){ if(!vName.value.trim()||!vAmt.value) return; const o=await apiPost({action:"add_vault",name:vName.value.trim(),type:vType.value,amount:Number(vAmt.value),freqMonths:Math.max(1,Number(vFreq.value||1))}); if(o.state) state=o.state; vName.value=""; vAmt.value=""; render(); toast("Vault added!"); }
-  async function depositVault(id,addAmount){ const o=await apiPost({action:"deposit_vault",id,addAmount}); if(o.state) state=o.state; render(); toast("Saved to vault!"); }
-  async function completeVault(id){ const o=await apiPost({action:"complete_vault",id}); if(o.state) state=o.state; render(); toast("Completed!"); }
-  async function saveBook(){ if(!bTitle.value.trim()) return; const o=await apiPost({action:"upsert_book",title:bTitle.value.trim(),totalPages:Number(bTotal.value||200),currentPage:Number(bCur.value||0)}); if(o.state) state=o.state; bTitle.value=""; bCur.value=""; render(); toast("Book updated!"); }
-  async function addTrip(){ const o=await apiPost({action:"add_trip",district:tripDistrict.value,place:tripPlace.value.trim(),cost:Number(tripCost.value||0),note:tripNote.value.trim()}); if(o.state) state=o.state; tripPlace.value=""; tripCost.value=""; tripNote.value=""; render(); toast("Pinned on SL Map!"); }
+  function depositEmergency(amt) {
+    state.emergency100k = Number(state.emergency100k || 0) + Number(amt || 0);
+    saveLocal(); render();
+    bgPost({ action:"deposit_emergency", addAmount:amt });
+    toast(`🪙 +${Number(amt).toLocaleString()} LKR pushed!`);
+  }
+  function depositEmergencyCustom(){ const v=Number(customEmergency.value||0); if(!v) return; customEmergency.value=""; depositEmergency(v); }
+  function bumpWater(d){ waterL=Math.max(0,Math.min(5,waterL+d)); state.lastWater=waterL; saveLocal(); renderVisuals(); toast(`💧 ${waterL.toFixed(1)} L`); }
+  function addNbp(){ const v=Number(quickNbp.value||0); if(!v) return; const note=quickNbpNote.value.trim()||"TrueWin NBP"; state.totalNbp=Number(state.totalNbp||0)+v; state.sales=[{date:new Date().toISOString().slice(0,10),nbp:v,notes:note},...(state.sales||[])]; quickNbp.value=""; quickNbpNote.value=""; saveLocal(); render(); bgPost({action:"add_sales",nbp:v,notes:note}); toast(`+${v.toLocaleString()} LKR`); }
+  function saveKpis(){ state.kpis=Array.from(document.querySelectorAll("#kpiEditor [data-kpi]")).map(r=>({name:r.dataset.kpi,target:Number(r.querySelector(".k-target").value||0),actual:Number(r.querySelector(".k-actual").value||0)})); saveLocal(); render(); bgPost({action:"update_kpis",items:state.kpis}); toast("8 KPIs saved!"); }
+  function saveCheckin(){ const on=k=>document.querySelector(`#habitChips [data-k="${k}"]`).classList.contains("on"); const d=Number(drinksToday.value||0); state.drinksMonth=Number(state.drinksMonth||0)+d; state.lastScore=100; saveLocal(); render(); bgPost({action:"save_checkin",data:{date:new Date().toISOString().slice(0,10),waterL,sugarFree:on("sugar"),workoutDone:on("workout"),moneyCheck:on("money"),drinksCount:d,pagesRead:Number(pages.value||0),top3:[t1.value.trim(),t2.value.trim(),t3.value.trim()]}}); toast("Saved & Calendar synced!"); }
+  function addVault(){ if(!vName.value.trim()||!vAmt.value) return; const amt=Number(vAmt.value), freq=Math.max(1,Number(vFreq.value||1)), ms=vType.value==="Sinking"?Math.ceil(amt/freq):amt; const nv={id:"V_"+Date.now(),name:vName.value.trim(),type:vType.value,amount:amt,monthlySave:ms,savedSoFar:0,status:"Active"}; state.vaults.push(nv); vName.value=""; vAmt.value=""; saveLocal(); render(); bgPost({action:"add_vault",name:nv.name,type:nv.type,amount:amt,freqMonths:freq}); toast("Vault added!"); }
+  function depositVault(id,amt){ state.vaults=state.vaults.map(v=>v.id===id?{...v,savedSoFar:Number(v.savedSoFar||0)+amt}:v); saveLocal(); render(); bgPost({action:"deposit_vault",id,addAmount:amt}); toast("Saved!"); }
+  function completeVault(id){ state.vaults=state.vaults.map(v=>v.id===id?{...v,status:"Completed"}:v); saveLocal(); render(); bgPost({action:"complete_vault",id}); toast("Completed!"); }
+  function saveBook(){ if(!bTitle.value.trim()) return; const title=bTitle.value.trim(), totalPages=Number(bTotal.value||200), currentPage=Number(bCur.value||0); const idx=state.books.findIndex(b=>b.title.toLowerCase()===title.toLowerCase()); if(idx>=0) state.books[idx]={title,totalPages,currentPage}; else state.books.push({title,totalPages,currentPage}); bTitle.value=""; bCur.value=""; saveLocal(); render(); bgPost({action:"upsert_book",title,totalPages,currentPage}); toast("Book updated!"); }
+  function addTrip(){ const trip={date:new Date().toISOString().slice(0,10),district:tripDistrict.value,place:tripPlace.value.trim(),cost:Number(tripCost.value||0),note:tripNote.value.trim()}; state.trips.push(trip); tripPlace.value=""; tripCost.value=""; tripNote.value=""; saveLocal(); render(); bgPost({action:"add_trip",...trip}); toast("Pinned on SL Map!"); }
 
   render();
   syncFromSheet(false);
